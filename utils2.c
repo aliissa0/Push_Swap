@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:12:14 by aliissa           #+#    #+#             */
-/*   Updated: 2026/11/29 08:14:07 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/11/29 18:56:50 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,31 @@ void	checkdupl(int *arr, int size)
 		}
 		i++;
 	}
+}
+
+double	disorder(t_stack *head)
+{
+	t_stack *nex;
+	double	mistakes;
+	double	total;
+
+	mistakes = 0;
+	total = 0;
+	if (!head)
+		return (-1);	
+	while (head->next)
+	{
+		nex = head->next;
+		while (nex)
+		{
+			total++;
+			if (head->data > nex->data)
+				mistakes++;
+			nex = nex->next;
+		}
+		head = head->next;
+	}
+	if (total == 0)
+		return (0);
+	return (mistakes / total);
 }

@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:50:55 by aliissa           #+#    #+#             */
-/*   Updated: 2026/11/21 20:30:26 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/11/29 18:42:44 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdarg.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include "libft.h"
 
 int		ft_printf(const char *str, ...);
 void	ft_addreturn(int *count, int re);
