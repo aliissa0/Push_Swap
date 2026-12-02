@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:13:07 by aliissa           #+#    #+#             */
-/*   Updated: 2026/11/29 18:36:21 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:54:39 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_stack	*creatnode(int data)
 {
-	t_stack *new;
+	t_stack	*new;
 
 	new = malloc(sizeof(t_stack));
 	if (!new)
@@ -27,7 +27,7 @@ t_stack	*creatnode(int data)
 
 void	addback(t_stack **head, t_stack *new)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	if (!(*head))
 	{
@@ -42,7 +42,7 @@ void	addback(t_stack **head, t_stack *new)
 
 void	stackclear(t_stack **head)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	while (*head)
 	{
@@ -52,7 +52,7 @@ void	stackclear(t_stack **head)
 	}
 }
 
-t_stack *fillstack(int *arr, int size)
+t_stack	*fillstack(int *arr, int size)
 {
 	t_stack	*head;
 	t_stack	*new;

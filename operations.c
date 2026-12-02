@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:58:11 by aliissa           #+#    #+#             */
-/*   Updated: 2026/11/29 19:09:35 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:55:42 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	swap(t_stack *a)
 
 void	push(t_stack **a, t_stack **b)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	if (!(*b))
 		return ;
@@ -38,4 +38,44 @@ void	push(t_stack **a, t_stack **b)
 	*b = (*b)->next;
 	temp->next = *a;
 	*a = temp;
+}
+
+void	rotate(t_stack **a)
+{
+	t_stack	*temp;
+	t_stack	*temp2;
+
+	if (!(*a) || !((*a)->next))
+		return ;
+	temp = *a;
+	temp2 = *a;
+	*a = (*a)->next;
+	while (temp->next)
+		temp = temp->next;
+	temp->next = temp2;
+	temp2->next = NULL;
+}
+
+void	reverserotate(t_stack **a)
+{
+	t_stack	*temp;
+	t_stack	*temp2;
+
+	if (!(*a) || !((*a)->next))
+		return ;
+	temp = *a;
+	while (temp->next->next)
+		temp = temp->next;
+	temp2 = temp->next;
+	temp->next = NULL;
+	temp2->next = *a;
+	*a = temp2;
+}
+
+void	rrr(t_stack **a, t_stack **b, t_count *counter)
+{
+	reverserotate(a);
+	reverserotate(b);
+	write(1, "rrr\n", 4);
+	counter->opcount[10] = counter->opcount[10] + 1;
 }

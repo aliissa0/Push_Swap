@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing2.c                                         :+:      :+:    :+:   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:22:16 by aliissa           #+#    #+#             */
-/*   Updated: 2026/11/29 08:22:24 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:57:47 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,39 @@ void	handleflag(int ac, char **av, t_flag *flag)
 		}
 		i++;
 	}
+}
+
+t_stack	*build(int ac, char *av[], int total)
+{
+	t_stack	*stack;
+	int		*arr;
+
+	arr = fillarray(ac, av, total);
+	checkdupl(arr, total);
+	stack = fillstack(arr, total);
+	if (!stack)
+		handleerror(NULL, arr);
+	free(arr);
+	return (stack);
+}
+
+void	push_swap(t_stack **a, t_flag flag)
+{
+	t_count	counter;
+	t_stack	*b;
+	t_noone	got;
+
+	b = NULL;
+	initcount(&counter, *a);
+	got.a = a;
+	got.b = &b;
+	got.flag = flag;
+	handlealgo(got, &counter);
+	stackclear(&b);
+}
+
+void	handlealgo(t_noone got, t_count *counter)
+{
+	if (got.flag.algo == SIMPLE)
+		simplesort(got.a, got.b, counter);
 }

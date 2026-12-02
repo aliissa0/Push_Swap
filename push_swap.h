@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:06:03 by aliissa           #+#    #+#             */
-/*   Updated: 2026/11/29 19:12:24 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:59:27 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,21 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
+typedef struct s_count
+{
+	int		opcount[11];
+	double	dis;
+}	t_count;
+
+typedef struct s_noone
+{
+	t_stack	**a;
+	t_stack	**b;
+	t_flag	flag;
+}	t_noone;
+
+void	push_swap(t_stack **a, t_flag flag);
+
 //Parsing
 int		parseflag(char *str, t_flag *flag);
 int		checkflag(char *str);
@@ -53,13 +68,19 @@ int		strslen(char **strs);
 int		nbfelem(int ac, char **av);
 void	checkdupl(int *arr, int size);
 double	disorder(t_stack *head);
+void	initcount(t_count *counter, t_stack *a);
+int		calctotal(t_count *counter);
+void	assignrank(t_stack *a);
+int		issorted(t_stack *a);
+void	handlealgo(t_noone got, t_count *counter);
+int		ftmin(int a, int b);
 
 //Filling
 int		*fillarray(int ac, char **av, int total);
+t_stack	*build(int ac, char *av[], int total);
+t_stack	*fillstack(int *arr, int size);
 
 //Stack
-t_stack	*creatnode(int data);
-t_stack *fillstack(int *arr, int size);
 t_stack	*creatnode(int data);
 void	addback(t_stack **head, t_stack *new);
 void	printstack(t_stack *head);
@@ -68,5 +89,26 @@ void	stackclear(t_stack **head);
 //Operations
 void	swap(t_stack *a);
 void	push(t_stack **a, t_stack **b);
+void	rotate(t_stack **a);
+void	reverserotate(t_stack **a);
+
+//Mini Operations
+void	sa(t_stack *a, t_count *counter);
+void	sb(t_stack *b, t_count *counter);
+void	ss(t_stack *a, t_stack *b, t_count *counter);
+void	pa(t_stack **a, t_stack **b, t_count *counter);
+void	pb(t_stack **a, t_stack **b, t_count *counter);
+void	ra(t_stack **a, t_count *counter);
+void	rb(t_stack **b, t_count *counter);
+void	rr(t_stack **a, t_stack **b, t_count *counter);
+void	rra(t_stack **a, t_count *counter);
+void	rrb(t_stack **b, t_count *counter);
+void	rrr(t_stack **a, t_stack **b, t_count *counter);
+
+//Simple Sort
+int		stacksize(t_stack *a);
+int		findindex(t_stack *a, int data);
+void	mintotop(t_stack **a, t_count *counter, int index, int size);
+void	simplesort(t_stack **a, t_stack **b, t_count *counter);
 
 #endif

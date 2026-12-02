@@ -6,18 +6,19 @@
 #    By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/29 06:05:31 by aliissa           #+#    #+#              #
-#    Updated: 2026/11/29 18:58:21 by aliissa          ###   ########.fr        #
+#    Updated: 2026/12/02 16:36:03 by aliissa          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I. -I$(LIBFT_DIR)
+CFLAGS = -g -Wall -Wextra -Werror -I. -I$(LIBFT_DIR)
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
-SRC = main.c parsing.c parsing2.c utils.c utils2.c list.c operations.c
+SRC = main.c parsing.c push_swap.c utils.c utils2.c list.c operations.c \
+		miniop.c utils3.c miniop2.c simplesort.c
 
 OBJ_DIR = obj
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))
