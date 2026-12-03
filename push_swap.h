@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:06:03 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/02 19:59:27 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:22:32 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,7 @@ void	assignrank(t_stack *a);
 int		issorted(t_stack *a);
 void	handlealgo(t_noone got, t_count *counter);
 int		ftmin(int a, int b);
+int		stack_max(t_stack *a);
 
 //Filling
 int		*fillarray(int ac, char **av, int total);
@@ -110,5 +111,9 @@ int		stacksize(t_stack *a);
 int		findindex(t_stack *a, int data);
 void	mintotop(t_stack **a, t_count *counter, int index, int size);
 void	simplesort(t_stack **a, t_stack **b, t_count *counter);
+
+//Complex Sort
+
+void	complexsort(t_stack **a, t_stack **b, t_count *counter);
 
 #endif

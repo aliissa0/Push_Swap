@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:23:14 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/02 19:54:48 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:27:02 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	main(int argc, char *argv[])
 	a = build(argc, argv, total);
 	assignrank(a);
 	push_swap(&a, flag);
+	// printstack(a);
 	stackclear(&a);
 	return (0);
 }

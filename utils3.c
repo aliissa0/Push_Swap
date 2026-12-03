@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils3.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mhatoum <mhatoum@student.42beirut.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:08:25 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/02 19:56:49 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:30:19 by mhatoum          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,20 @@ int	stacksize(t_stack *a)
 		a = a->next;
 	}
 	return (count);
+}
+
+int	stack_max(t_stack *a)
+{
+	t_stack	*temp;
+	t_stack	*max;
+
+	temp = a;
+	max = a;
+	while (temp)
+	{
+		if (temp->data > max->data)
+			max = temp;
+		temp = temp->next;
+	}
+	return (max->data);
 }

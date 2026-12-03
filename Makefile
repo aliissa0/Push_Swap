@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+         #
+#    By: mhatoum <mhatoum@student.42beirut.com>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/29 06:05:31 by aliissa           #+#    #+#              #
-#    Updated: 2026/12/02 16:36:03 by aliissa          ###   ########.fr        #
+#    Updated: 2026/12/03 20:13:55 by mhatoum          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 SRC = main.c parsing.c push_swap.c utils.c utils2.c list.c operations.c \
-		miniop.c utils3.c miniop2.c simplesort.c
+		miniop.c utils3.c miniop2.c simplesort.c complexsort.c
 
 OBJ_DIR = obj
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))

@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:51:10 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/02 19:57:30 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:23:04 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,44 +48,30 @@ void	mintotop(t_stack **a, t_count *counter, int index, int size)
 	}
 }
 
-void	pushback(t_stack **a, t_stack **b)
-{
-	int	i;
-	int	size;
-
-	size = stacksize(*b);
-	i = 0;
-	while (i < size)
-	{
-		push(a, b);
-		i++;
-	}
-}
-
 void	simplesort(t_stack **a, t_stack **b, t_count *counter)
 {
-	t_stack	*temp1;
-	t_stack	*temp2;
+	t_stack	*temp;
 	int		size;
 	int		min;
 	int		index;
 
-	temp1 = *a;
-	while (temp1)
+	while (*a)
 	{
-		min = temp1->data;
-		temp2 = temp1->next;
-		while (temp2)
+		if (issorted(*a))
+			break ;
+		min = (*a)->data;
+		temp = (*a)->next;
+		while (temp)
 		{
-			if (temp2->data < min)
-				min = temp2->data;
-			temp2 = temp2->next;
+			if (temp->data < min)
+				min = temp->data;
+			temp = temp->next;
 		}
 		index = findindex(*a, min);
 		size = stacksize(*a);
 		mintotop(a, counter, index, size);
 		pb(a, b, counter);
-		temp1 = *a;
 	}
-	pushback(a, b);
+	while (*b)
+		pa(a, b, counter);
 }
