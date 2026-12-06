@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   medium.c                                           :+:      :+:    :+:   */
+/*   mediumhelper.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 22:12:50 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/04 00:24:25 by aliissa          ###   ########.fr       */
+/*   Created: 2026/12/06 03:02:52 by aliissa           #+#    #+#             */
+/*   Updated: 2026/12/06 03:03:25 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,16 +28,15 @@ int	ft_sqrt(int nb)
 	return (i);
 }
 
-int	chunksize(int size)
+int	inrange(int rank, int min, int max)
 {
-	return ((size + (ft_sqrt(size) - 1)) / ft_sqrt(size));
-}
+	int mid;
 
-void	mediumsort(t_stack **a, t_stack **b, t_count *counter)
-{
-	int	size;
-	int	i;
-	int	chunk;
-
-	size = stacksize(*a);	
+	mid = min + (max - min) / 2;
+	if (rank > mid && rank <= max)
+		return (2);
+	else if (rank >= min && rank <= mid)
+		return (1);
+	else
+		return (0);
 }

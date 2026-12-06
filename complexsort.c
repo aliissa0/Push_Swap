@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complexsort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhatoum <mhatoum@student.42beirut.com>     +#+  +:+       +#+        */
+/*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:01:41 by mhatoum           #+#    #+#             */
-/*   Updated: 2026/12/03 21:54:13 by mhatoum          ###   ########.fr       */
+/*   Updated: 2026/12/06 03:07:13 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,21 +29,6 @@ int	significant_bit(int n)
 	return (bits);
 }
 
-int	stack_size(t_stack *a)
-{
-	int		size;
-	t_stack	*temp;
-
-	size = 0;
-	temp = a;
-	while (temp)
-	{
-		temp = temp->next;
-		size++;
-	}
-	return (size);
-}
-
 void	complexsort(t_stack **a, t_stack **b, t_count *counter)
 {
 	int		max_bits;
@@ -53,7 +38,7 @@ void	complexsort(t_stack **a, t_stack **b, t_count *counter)
 
 	max_bits = significant_bit(stack_max(*a));
 	bit = 0;
-	size = stack_size(*a);
+	size = stacksize(*a);
 	while (bit < max_bits)
 	{
 		if (issorted(*a))

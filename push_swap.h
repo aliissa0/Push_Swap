@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:06:03 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/03 22:22:32 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/06 03:03:57 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,12 @@ typedef struct s_count
 	int		opcount[11];
 	double	dis;
 }	t_count;
+
+typedef struct s_bound
+{
+	int min;
+	int max;
+}	t_bound;
 
 typedef struct s_noone
 {
@@ -111,9 +117,17 @@ int		stacksize(t_stack *a);
 int		findindex(t_stack *a, int data);
 void	mintotop(t_stack **a, t_count *counter, int index, int size);
 void	simplesort(t_stack **a, t_stack **b, t_count *counter);
+int		rotationcost(int index, int size);
+void	callrotate(t_stack **a, t_count *counter, int op);
 
 //Complex Sort
 
 void	complexsort(t_stack **a, t_stack **b, t_count *counter);
+
+//Medium Sort
+
+void	mediumsort(t_stack **a, t_stack **b, t_count *counter);
+int		ft_sqrt(int nb);
+int		inrange(int rank, int min, int max);
 
 #endif

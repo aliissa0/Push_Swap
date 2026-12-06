@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:22:16 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/03 22:22:43 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/06 02:56:09 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,17 @@ void	handlealgo(t_noone got, t_count *counter)
 {
 	if (got.flag.algo == SIMPLE)
 		simplesort(got.a, got.b, counter);
+	else if (got.flag.algo == MEDIUM)
+		mediumsort(got.a, got.b, counter);
 	else if (got.flag.algo == COMPLEX)
 		complexsort(got.a, got.b, counter);
+	else if (got.flag.algo == ADAPTIVE)
+	{
+		if (counter->dis < 0.2)
+			simplesort(got.a, got.b, counter);
+		else if (counter->dis >= 0.2 && counter->dis < 0.5)
+			mediumsort(got.a, got.b, counter);
+		else if (counter->dis >= 0.5)
+			complexsort(got.a, got.b, counter);		
+	}
 }
