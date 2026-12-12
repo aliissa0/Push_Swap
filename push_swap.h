@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:06:03 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/06 03:03:57 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/12 20:17:18 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ typedef struct s_count
 
 typedef struct s_bound
 {
-	int min;
-	int max;
+	int	min;
+	int	max;
 }	t_bound;
 
 typedef struct s_noone
@@ -80,7 +80,7 @@ void	assignrank(t_stack *a);
 int		issorted(t_stack *a);
 void	handlealgo(t_noone got, t_count *counter);
 int		ftmin(int a, int b);
-int		stack_max(t_stack *a);
+void	print_bench( t_count *count, t_algo algo);
 
 //Filling
 int		*fillarray(int ac, char **av, int total);
@@ -94,15 +94,15 @@ void	printstack(t_stack *head);
 void	stackclear(t_stack **head);
 
 //Operations
-void	swap(t_stack *a);
+void	swap(t_stack **a);
 void	push(t_stack **a, t_stack **b);
 void	rotate(t_stack **a);
 void	reverserotate(t_stack **a);
 
 //Mini Operations
-void	sa(t_stack *a, t_count *counter);
-void	sb(t_stack *b, t_count *counter);
-void	ss(t_stack *a, t_stack *b, t_count *counter);
+void	sa(t_stack **a, t_count *counter);
+void	sb(t_stack **b, t_count *counter);
+void	ss(t_stack **a, t_stack **b, t_count *counter);
 void	pa(t_stack **a, t_stack **b, t_count *counter);
 void	pb(t_stack **a, t_stack **b, t_count *counter);
 void	ra(t_stack **a, t_count *counter);
@@ -118,7 +118,8 @@ int		findindex(t_stack *a, int data);
 void	mintotop(t_stack **a, t_count *counter, int index, int size);
 void	simplesort(t_stack **a, t_stack **b, t_count *counter);
 int		rotationcost(int index, int size);
-void	callrotate(t_stack **a, t_count *counter, int op);
+void	callrotate(t_stack **stack, t_count *counter, int op, int st);
+void	sortthree(t_stack **a, t_stack **b, t_count	*counter);
 
 //Complex Sort
 

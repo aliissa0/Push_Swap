@@ -6,27 +6,27 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:08:43 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/06 03:08:24 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/12 20:16:56 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sa(t_stack *a, t_count *counter)
+void	sa(t_stack **a, t_count *counter)
 {
 	swap(a);
 	write(1, "sa\n", 3);
 	counter->opcount[0] = counter->opcount[0] + 1;
 }
 
-void	sb(t_stack *b, t_count *counter)
+void	sb(t_stack **b, t_count *counter)
 {
 	swap(b);
 	write(1, "sb\n", 3);
 	counter->opcount[1] = counter->opcount[1] + 1;
 }
 
-void	ss(t_stack *a, t_stack *b, t_count *counter)
+void	ss(t_stack **a, t_stack **b, t_count *counter)
 {
 	swap(a);
 	swap(b);

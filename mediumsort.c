@@ -6,22 +6,11 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:12:50 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/06 03:03:10 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/12 19:44:27 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	handleone(t_stack **a, t_stack **b, t_count *counter, int pos)
-{
-	if (pos == 2)
-		pb(a, b, counter);
-	if (pos == 1)
-	{
-		pb(a, b, counter);
-		rb(b, counter);
-	}
-}
 
 int	findnext(t_stack *a, int min, int max)
 {
@@ -49,7 +38,6 @@ void	chunk(t_stack **a, t_stack **b, t_count *counter, t_bound bou)
 {
 	int	count;
 	int	j;
-	int pos;
 	int	index;
 	int	op;
 
@@ -57,18 +45,17 @@ void	chunk(t_stack **a, t_stack **b, t_count *counter, t_bound bou)
 	j = bou.max - bou.min + 1;
 	while (count < j)
 	{
-		pos = inrange((*a)->rank, bou.min, bou.max);
-		if (pos)
+		if ((*a)->rank >= bou.min && (*a)->rank <= bou.max)
 		{
-			handleone(a, b, counter, pos);
+			pb(a, b, counter);
 			count++;
 		}
 		else
 		{
 			index = findnext(*a, bou.min, bou.max);
 			op = rotationcost(index, stacksize(*a));
-			while (inrange((*a)->rank, bou.min, bou.max) == 0)
-				callrotate(a, counter, op);
+			while (!((*a)->rank >= bou.min && (*a)->rank <= bou.max))
+				callrotate(a, counter, op, 1);
 		}
 	}
 }
@@ -103,8 +90,8 @@ void	mediumsort(t_stack **a, t_stack **b, t_count *counter)
 	size = stacksize(*a);
 	chunks = ft_sqrt(size);
 	range = (size + (chunks - 1)) / chunks;
-	bou.max = 0;
-	while (*a && bou.min < size - 1 && !issorted(*a))
+	bou.max = -1;
+	while (*a && bou.max < size - 1 && !issorted(*a))
 	{
 		bou.min = bou.max + 1;
 		bou.max = bou.min + range - 1;
@@ -116,7 +103,7 @@ void	mediumsort(t_stack **a, t_stack **b, t_count *counter)
 	{
 		next = findindexrank(*b, stacksize(*b) - 1);
 		while (findindexrank(*b, stacksize(*b) - 1) != 0)
-			callrotate(b, counter, rotationcost(next, stacksize(*b)));
+			callrotate(b, counter, rotationcost(next, stacksize(*b)), 2);
 		pa(a, b, counter);
 	}
 }

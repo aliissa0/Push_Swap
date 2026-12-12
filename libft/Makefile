@@ -6,7 +6,7 @@
 #    By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/29 06:01:59 by aliissa           #+#    #+#              #
-#    Updated: 2026/11/29 06:02:24 by aliissa          ###   ########.fr        #
+#    Updated: 2026/12/08 19:14:49 by aliissa          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@ SRC = ft_atoi.c ft_isalpha.c ft_itoa.c ft_lstdelone.c ft_lstnew.c ft_memcpy.c \
 	ft_strrchr.c ft_toupper.c ft_isalnum.c ft_isprint.c ft_lstclear.c \
 	ft_lstmap.c ft_memcmp.c ft_putchar_fd.c ft_split.c ft_strjoin.c \
 	ft_strmapi.c ft_strtrim.c ft_printf.c ft_printaddr.c ft_printnb.c \
-	ft_printchar.c
+	ft_printchar.c get_next_line.c get_next_line_utils.c
 
 OBJ_DIR = obj
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))

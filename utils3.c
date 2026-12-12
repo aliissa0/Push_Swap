@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils3.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhatoum <mhatoum@student.42beirut.com>     +#+  +:+       +#+        */
+/*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:08:25 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/03 21:30:19 by mhatoum          ###   ########.fr       */
+/*   Updated: 2026/12/12 20:20:01 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,18 +68,18 @@ int	stacksize(t_stack *a)
 	return (count);
 }
 
-int	stack_max(t_stack *a)
+int	ft_sqrt(int nb)
 {
-	t_stack	*temp;
-	t_stack	*max;
+	int	i;
+	int	odd;
 
-	temp = a;
-	max = a;
-	while (temp)
+	i = 0;
+	odd = 1;
+	while (odd <= nb)
 	{
-		if (temp->data > max->data)
-			max = temp;
-		temp = temp->next;
+		nb -= odd;
+		odd += 2;
+		i++;
 	}
-	return (max->data);
+	return (i);
 }

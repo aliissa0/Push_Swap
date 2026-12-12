@@ -6,26 +6,26 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:58:11 by mhatoum           #+#    #+#             */
-/*   Updated: 2026/12/06 03:08:21 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/12 20:18:14 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_stack *a)
+void	swap(t_stack **a)
 {
 	int	temp;
 
-	if (!a)
+	if (!(*a))
 		return ;
-	if (!a->next)
+	if (!(*a)->next)
 		return ;
-	temp = a->data;
-	a->data = a->next->data;
-	a->next->data = temp;
-	temp = a->rank;
-	a->rank = a->next->rank;
-	a->next->rank = temp;
+	temp = (*a)->data;
+	(*a)->data = (*a)->next->data;
+	(*a)->next->data = temp;
+	temp = (*a)->rank;
+	(*a)->rank = (*a)->next->rank;
+	(*a)->next->rank = temp;
 }
 
 void	push(t_stack **a, t_stack **b)

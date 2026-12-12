@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:01:41 by mhatoum           #+#    #+#             */
-/*   Updated: 2026/12/06 03:07:13 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/06 16:03:17 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,9 @@ void	complexsort(t_stack **a, t_stack **b, t_count *counter)
 	int		i;
 	int		size;
 
-	max_bits = significant_bit(stack_max(*a));
-	bit = 0;
 	size = stacksize(*a);
+	max_bits = significant_bit(size - 1);
+	bit = 0;
 	while (bit < max_bits)
 	{
 		if (issorted(*a))

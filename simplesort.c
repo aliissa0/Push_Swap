@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:51:10 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/03 22:23:04 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/12 20:20:10 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,26 @@ int	rotationcost(int index, int size)
 		return (1);
 }
 
-void	callrotate(t_stack **a, t_count *counter, int op)
+void	callrotate(t_stack **stack, t_count *counter, int op, int st)
 {
-	if (op == -1)
-		return ;
-	else if (op == 0)
-		ra(a, counter);
-	else if (op == 1)
-		rra(a, counter);
+	if (st == 1)
+	{
+		if (op == -1)
+			return ;
+		else if (op == 0)
+			ra(stack, counter);
+		else if (op == 1)
+			rra(stack, counter);
+	}
+	else if (st == 2)
+	{
+		if (op == -1)
+			return ;
+		else if (op == 0)
+			rb(stack, counter);
+		else if (op == 1)
+			rrb(stack, counter);
+	}
 }
 
 void	mintotop(t_stack **a, t_count *counter, int index, int size)
@@ -43,7 +55,7 @@ void	mintotop(t_stack **a, t_count *counter, int index, int size)
 	cost = ftmin(index, (size - index));
 	while (i < cost)
 	{
-		callrotate(a, counter, op);
+		callrotate(a, counter, op, 1);
 		i++;
 	}
 }
