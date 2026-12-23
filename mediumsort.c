@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:12:50 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/12 19:44:27 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/18 21:26:19 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	findnext(t_stack *a, int min, int max)
 	if (!a)
 		return (-1);
 	i = 0;
-	index = 0;
+	index = -1;
 	while (a)
 	{
 		if (a->rank >= min && a->rank <= max)
@@ -63,20 +63,18 @@ void	chunk(t_stack **a, t_stack **b, t_count *counter, t_bound bou)
 int	findindexrank(t_stack *a, int rank)
 {
 	int	i;
-	int	index;
 
 	if (!a)
 		return (-1);
 	i = 0;
-	index = 0;
 	while (a)
 	{
 		if (a->rank == rank)
-			index = i;
+			return (i);
 		a = a->next;
 		i++;
 	}
-	return (index);
+	return (-1);
 }
 
 void	mediumsort(t_stack **a, t_stack **b, t_count *counter)
@@ -91,7 +89,7 @@ void	mediumsort(t_stack **a, t_stack **b, t_count *counter)
 	chunks = ft_sqrt(size);
 	range = (size + (chunks - 1)) / chunks;
 	bou.max = -1;
-	while (*a && bou.max < size - 1 && !issorted(*a))
+	while (*a && bou.max < size - 1)
 	{
 		bou.min = bou.max + 1;
 		bou.max = bou.min + range - 1;

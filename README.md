@@ -18,7 +18,7 @@ Only the following instructions are allowed:
 The project contains four sorting strategies and an optional checker:
 
 - **Simple, O(n²)**: a selection sort. The smallest value in `a` is brought to the top using the shortest rotation (`ra` or `rra`) and pushed to `b`. When `a` is empty, everything is pushed back to `a`, which leaves it sorted.
-- **Medium, O(n√n)**: a chunk-based sort. Values are replaced by their rank, and the ranks are split into about √n chunks. Each chunk is pushed to `b` (the lower half of the chunk is rotated to the bottom of `b`), and `b` is then pushed back to `a` in sorted order.
+- **Medium, O(n√n)**: a chunk-based sort. Values are replaced by their rank, and the ranks are split into about √n chunks. The elements of each chunk are pushed to `b`, one chunk after another. Then the largest rank left in `b` is repeatedly rotated to the top and pushed back to `a`.
 - **Complex, O(n log n)**: a radix sort in binary. Values are replaced by their rank, then for each bit from the least significant one, elements whose bit is `1` stay in `a` (`ra`) and the others go to `b` (`pb`); `b` is then pushed back to `a`.
 - **Adaptive (default)**: the program measures the *disorder* of the input, the share of pairs that are out of order (0 means sorted, 1 means fully reversed), and chooses the strategy:
 
@@ -36,6 +36,16 @@ The project contains four sorting strategies and an optional checker:
 The program prints `Error` on `stderr` and exits with a non-zero status if an argument is not a valid integer, does not fit in an `int`, or if there are duplicates. Arguments can be passed separately (`./push_swap 3 2 1`) or as a single quoted string (`./push_swap "3 2 1"`). With no arguments, nothing is printed.
 
 In the checker, each instruction must be exactly one of the 11 names above followed by a newline. Anything else (an unknown name, extra spaces, an empty line, or a last instruction without a newline) gives `Error`.
+
+## Complexity and thresholds
+
+All bounds count push_swap operations.
+
+- **Simple:** each of the n minimums needs at most n/2 rotations and one `pb`, then n `pa`: O(n²).
+- **Medium:** collecting one of the about √n chunks takes O(n) operations, so O(n√n) in total. Each value then comes back within O(√n) rotations of `b`, again O(n√n).
+- **Complex:** about log₂ n passes, each with n `ra`/`pb` and at most n `pa`: O(n log n).
+- **Space:** `a` and `b` share n nodes, plus a temporary array during parsing: O(n).
+- **Thresholds:** below 0.2 the input is close to sorted, from 0.2 to 0.5 it is partly ordered, and from 0.5 it is highly disordered, where radix sort's cost does not depend on the order.
 
 ## Instructions
 

@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:58:11 by mhatoum           #+#    #+#             */
-/*   Updated: 2026/12/12 20:18:14 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/22 10:14:22 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,6 @@ void	rrr(t_stack **a, t_stack **b, t_count *counter)
 {
 	reverserotate(a);
 	reverserotate(b);
-	write(1, "rrr\n", 4);
+	ft_printf("%s", "rrr\n");
 	counter->opcount[10] = counter->opcount[10] + 1;
 }

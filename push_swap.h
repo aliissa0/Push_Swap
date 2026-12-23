@@ -6,7 +6,7 @@
 /*   By: aliissa <aliissa@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:06:03 by aliissa           #+#    #+#             */
-/*   Updated: 2026/12/12 20:17:18 by aliissa          ###   ########.fr       */
+/*   Updated: 2026/12/22 10:25:04 by aliissa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,6 @@ void	mintotop(t_stack **a, t_count *counter, int index, int size);
 void	simplesort(t_stack **a, t_stack **b, t_count *counter);
 int		rotationcost(int index, int size);
 void	callrotate(t_stack **stack, t_count *counter, int op, int st);
-void	sortthree(t_stack **a, t_stack **b, t_count	*counter);
 
 //Complex Sort
 
@@ -129,6 +128,5 @@ void	complexsort(t_stack **a, t_stack **b, t_count *counter);
 
 void	mediumsort(t_stack **a, t_stack **b, t_count *counter);
 int		ft_sqrt(int nb);
-int		inrange(int rank, int min, int max);
 
 #endif
